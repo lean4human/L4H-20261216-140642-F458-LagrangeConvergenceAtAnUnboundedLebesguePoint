@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "首行有一个节点，其 StrictMono 条件自然成立。之后每行有足够多的区间内不同实数可选。",
+      "clause": "closed-interval-rows",
+      "conclusion": "将原文降序下标反向编号，便得到稿件和 Lean 的升序行。它们表示相同的有限节点集。",
+      "definitions": "E671Rows 的值域是 Icc 的子类型，Fin (n+1) 确定行大小。StrictMono 作用在节点的实数值上。",
+      "dependencies": "闭区间子类型、Fin 的自然顺序与实数上的 StrictMono 足够表达式（1）的全部节点条件。",
+      "hypotheses": "式（1）两侧的弱不等号允许取端点，内部严格不等式保障每一行的节点互异。",
+      "nonvacuity": "例如对 m≥2 可选包含两端点的 m 个等距格点，对 m=1 取零，说明行的类型与顺序条件可同时实现。",
+      "quantifiers": "原文逐个正整数指定一行。Lean 用自然数 n 索引，原文第 m 行对应 n=m−1，顺序条件逐行成立。",
+      "scope_and_credit": "端点约定与 Erdős 印刷第 74 页式（1）一致。QuietMethod 的每行互异节点可按实数值排序。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单节点行的空积为一，插值为该节点的函数值。原刊基函数分式在节点处按消去公因子后的多项式求值。",
+      "clause": "lagrange-definitions",
+      "conclusion": "在 x 处求值正好得到稿件的三个公式。取绝对值后相加得到逐点的 Lebesgue 函数。",
+      "definitions": "Mathlib 的 basis 对 s.erase i 取 basisDivisor 的积。interpolate 是各采样值乘其基多项式的和。",
+      "dependencies": "题仓固定的 Mathlib 给出差值倒数乘线性因子的 basisDivisor，并以加权基函数和定义 interpolate。",
+      "hypotheses": "StrictMono 给出实数节点的单射，因此每个基因子的分母均非零，基多项式在本节点为一，在其余节点为零。",
+      "nonvacuity": "在任一节点求值时，相关基函数为一，其余为零，原函数在该点的样本值由插值多项式精确恢复。",
+      "quantifiers": "在固定行中，乘积在 j≠i 的节点上取，插值和 Lebesgue 函数的求和都遍历该行每个节点。",
+      "scope_and_credit": "原刊的基本函数、稿件的乘积和绝对值和、QuietMethod 第 2 节的算子都表达同一个拉格朗日插值概念。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "函数在闭区间端点也有定义和值，节点可取这些值。所要求的见证点严格落在两个端点之间。",
+      "clause": "shared-array-and-interior-witness",
+      "conclusion": "同一 x 同时满足内点、尾部无界与逐点收敛。两个谓词共享同一个 rows 和同一个 x。",
+      "definitions": "函数为闭区间子类型到实数的映射，e671Interior 将证人的实数值限制在开区间。",
+      "dependencies": "Continuous 使用实数闭区间子类型的拓扑。用合取将内点、无界和收敛都绑定到单一证人。",
+      "hypotheses": "连续性取闭区间的相对拓扑。所有函数使用同一行序列，并在各自行的同一组节点上采样。",
+      "nonvacuity": "常数函数属于量化的函数空间，插值精确重现常数，所以对此类函数仍有实质性的无界点要求。",
+      "quantifiers": "存在一个三角阵，然后对每个连续函数存在一个点。Lean 中 rows 绑定在 f 外，x 绑定在 Continuous f 之后。",
+      "scope_and_credit": "这是 Erdős 式（1）后的第一个问句。QuietMethod 预先构造整阵，再由每个 f 选择嵌套分支及其交点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使证人在部分行上碰巧是节点，那些行的值为一，其他任意远的行仍须给出超过任意大阈值的项。",
+      "clause": "cofinal-unboundedness",
+      "conclusion": "上方无界等价于任意尾部无界。Lean 的严格大于通过把阈值提高一并使用大于等于的估计得到。",
+      "definitions": "e671Unbounded 把稿件的正无穷上极限展开为任意尾部中的越界条件，作用对象为该行的 Lebesgue 函数。",
+      "dependencies": "该谓词只依赖实数序、自然数的尾部与已定义的基函数绝对值和。原文有界集合以开区间为范围。",
+      "hypotheses": "每一项都是有限多个实数绝对值的和，因此每个有限前缀有有限上界，并可从 unbounded 选出尾部大值。",
+      "nonvacuity": "取不断增大的阈值和行号起点可选出发散到正无穷的子列，所以该条件确实排除了值列有上界的点。",
+      "quantifiers": "对每个实数阈值和每个自然数起点，都存在起点之后或等于起点的一行，使该点的值超过阈值。",
+      "scope_and_credit": "QuietMethod 第 6 节式（12）在整个闭区间得到更强的尾部无界结论，故也适用于第 7 节的内点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限初始行不影响极限。书面论证对每一阶段的选中行及其余行都给出趋零的误差界。",
+      "clause": "full-sequence-convergence",
+      "conclusion": "自然数全列的 Filter.Tendsto 等价于稿件里从第一行起的普通实数极限，统一平移一个下标不影响极限。",
+      "definitions": "e671Converges 用 nhds (f x) 表示实数中的点态收敛。每一项为该行 Mathlib 插值多项式在 x 的求值。",
+      "dependencies": "源问题的全列收敛在目标中使用 Mathlib 的拓扑与插值。书面证明分别使用一致连续性和 Weierstrass 逼近。",
+      "hypotheses": "闭区间上的连续性是对 f 唯一额外的条件。所有行保持互异节点，运算与 Lebesgue 函数共用阵。",
+      "nonvacuity": "例如把任一正误差容许量固定后，式（14）控制各阶段的选中行，式（15）控制其他充分晚的行。",
+      "quantifiers": "给定 f 后对其选中的内点，Lean 的 atTop 量化全部充分晚的行，收敛值是该点的 f 值。",
+      "scope_and_credit": "QuietMethod 第 7 节在同一内点得到全列收敛，归功于其平方样本证明和 Liam Price 公开的碰撞对构造。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "252363a44b379fea7963a5efa8c74b9cffd7fa29f94575694848ba8b81080f38",
+  "repository": "lean4human/L4H-20261216-140642-F458-LagrangeConvergenceAtAnUnboundedLebesguePoint",
+  "reviewer_operation": "site-review-p6-3nXkV1GoGErFTilnQq4QPhKQDtwl6yWW2C3Mewtk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接核读 1982 年原刊印刷第 74 页。式（1）两端允许等号，原刊按降序标号。第一问固定一个阵，对每个连续函数寻找一个位于原文有界点集合之开区间补集的点，而插值仍在那里全列收敛。冻结稿用正无穷上极限表达无界，用闭区间函数、开区间证人与同一个阵保留全部条件，Lean 以 n+1 个节点表示正整数行。QuietMethod 的书面构造 §5–7 给出充分条件并受同版 prior-solution 引文覆盖。原文以开放问题提出，因此登记 open-question。",
+  "source_digest": "37f900983fd4a951a2f57dd160ad8ca3b6de0bf64df32f3364a23952c1d957db",
+  "target_id": "proposition"
+}

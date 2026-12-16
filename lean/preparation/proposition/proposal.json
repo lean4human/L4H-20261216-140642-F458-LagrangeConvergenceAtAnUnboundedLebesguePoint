@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, choose a row of $n$ interpolation nodes with $-1\\le a_{1,n}<\\cdots<a_{n,n}\\le 1$. Put",
+      "id": "closed-interval-rows",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ rows : E671Rows,\n    (∀ n, StrictMono (fun i => (rows n i : ℝ))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_{i,n}(x)=\\prod_{\\substack{1\\le j\\le n\\\\j\\ne i}}\\frac{x-a_{j,n}}{a_{i,n}-a_{j,n}},\\qquad\nL_nf(x)=\\sum_{i=1}^{n} f(a_{i,n})p_{i,n}(x),\\qquad\n\\lambda_n(x)=\\sum_{i=1}^{n}|p_{i,n}(x)|.",
+      "id": "lagrange-definitions",
+      "lean_fragment": "noncomputable def e671Lebesgue {n : ℕ}\n    (row : Fin n → E671Interval) (x : E671Interval) : ℝ :=\n  let nodes : Fin n → ℝ := fun i => (row i : ℝ)\n  Finset.sum (Finset.univ : Finset (Fin n)) (fun i =>\n    |(Lagrange.basis Finset.univ nodes i).eval (x : ℝ)|)\n\nnoncomputable def e671Interpolate {n : ℕ}\n    (row : Fin n → E671Interval) (f : E671Interval → ℝ) (x : E671Interval) : ℝ :=\n  let nodes : Fin n → ℝ := fun i => (row i : ℝ)\n  (Lagrange.interpolate Finset.univ nodes (fun i => f (row i))).eval (x : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a triangular array of the stated kind such that for every continuous function $f:[-1,1]\\to\\mathbb{R}$ there is a point $x\\in(-1,1)$ for which\n$$\n\\limsup_{n\\to\\infty}\\lambda_n(x)=+\\infty\n\\qquad\\text{and}\\qquad\n\\lim_{n\\to\\infty}L_nf(x)=f(x)?\n$$\nThe point may depend on $f$.",
+      "id": "shared-array-and-interior-witness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ rows : E671Rows,\n    (∀ n, StrictMono (fun i => (rows n i : ℝ))) ∧\n    ∀ f : E671Interval → ℝ, Continuous f →\n      ∃ x : E671Interval, e671Interior x ∧\n        e671Unbounded rows x ∧ e671Converges rows f x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\limsup_{n\\to\\infty}\\lambda_n(x)=+\\infty",
+      "id": "cofinal-unboundedness",
+      "lean_fragment": "def e671Unbounded (rows : E671Rows) (x : E671Interval) : Prop :=\n  ∀ (M : ℝ) (N : ℕ), ∃ n : ℕ, N ≤ n ∧ M < e671Lebesgue (rows n) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{n\\to\\infty}L_nf(x)=f(x)?",
+      "id": "full-sequence-convergence",
+      "lean_fragment": "def e671Converges (rows : E671Rows) (f : E671Interval → ℝ) (x : E671Interval) : Prop :=\n  Filter.Tendsto (fun n : ℕ => e671Interpolate (rows n) f x) Filter.atTop (nhds (f x))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4790277b33664f046fc71968e89f3af8e514fa67",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the first question with Mathlib’s Lagrange basis and interpolant. It places the array before the choice of function and makes the common interior witness for the two conclusions explicit.",
+      "credit": "Paul Erdős posed the question in 1982. Liam Price announced affirmative answers and shared the collision-pair construction. QuietMethod credited that construction in the July 2026 square-sample proof.",
+      "motivation": "A large Lebesgue function measures possible amplification of nodal perturbations. Erdős asks whether each continuous function can still converge somewhere that this amplification is unbounded for a fixed array.",
+      "statement": "Does there exist a triangular array of the stated kind such that for every continuous function $f:[-1,1]\\to\\mathbb{R}$ there is a point $x\\in(-1,1)$ for which\n$$\n\\limsup_{n\\to\\infty}\\lambda_n(x)=+\\infty\n\\qquad\\text{and}\\qquad\n\\lim_{n\\to\\infty}L_nf(x)=f(x)?\n$$\nThe point may depend on $f$.",
+      "title": "Erdős Problem 671, Part I — Lagrange convergence at a point with unbounded Lebesgue functions"
+    },
+    "zh": {
+      "contribution": "题仓用 Mathlib 的拉格朗日基和插值算子表述第一问，明确先固定节点阵，再为每个连续函数选择同时满足无界和收敛的内点。",
+      "credit": "保罗·埃尔德什于 1982 年提出此问。Liam Price 公布肯定答案并分享碰撞对构造。QuietMethod 在 2026 年 7 月的平方样本证明中注明了这一来源。",
+      "motivation": "Lebesgue 函数衡量节点取值误差可能被放大的程度。埃尔德什问，能否固定一个节点阵，让每个连续函数都能在放大程度无界的某个点收敛。",
+      "statement": "是否存在一个满足所列条件的插值三角阵，使得对每个连续函数 $f:[-1,1]\\to\\mathbb{R}$，都有一点 $x\\in(-1,1)$ 满足\n$$\n\\limsup_{n\\to\\infty}\\lambda_n(x)=+\\infty\n\\qquad\\text{且}\\qquad\n\\lim_{n\\to\\infty}L_nf(x)=f(x)?\n$$\n这个点可以随 $f$ 改变。",
+      "title": "埃尔德什第 671 题第一问：Lebesgue 函数无界处的拉格朗日插值收敛"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-140642-F458-LagrangeConvergenceAtAnUnboundedLebesguePoint",
+  "review_scope": {
+    "boundary_cases": "端点可成为节点。单节点首行的基函数为空积一。任一节点上的基函数分式通过消去因子取得多项式值，证人须严格为内点。",
+    "correspondence": {
+      "conclusion": "每个闭区间上的连续实函数，对预先给定的同一阵，都有一个开区间内点同时满足 Lebesgue 函数尾部无界和全列插值收敛。",
+      "correspondence": "正整数行号 m 对应 Lean 行号 m−1。节点排序重标不影响有限乘积与有限和。任意尾部越界对应正无穷上极限，atTop 表示全列极限。",
+      "definitions": "基本函数由原刊节点多项式分式消去公共因子得到，有限加权和给出插值，基函数绝对值和给出 Lebesgue 函数。",
+      "hypotheses": "原刊节点来自闭区间，逐行严格有序。稿件把行内的标签反向编号，Lean 用闭区间子类型和 StrictMono 表达同一条件。",
+      "reviewer": "site-review-p6-3nXkV1GoGErFTilnQq4QPhKQDtwl6yWW2C3Mewtk",
+      "scope": "登记原刊第一问。QuietMethod 的闭区间逐点无界与内点收敛共同推出肯定答案，所登记的文献角色是 prior-solution。",
+      "source_statement": "Paul Erdős 的 1982 年论文第 3 节，印刷第 74 页式（1）及以 “Is there a triangular matrix with the property” 开头的第一问。"
+    },
+    "dependencies": "已在冻结题仓的固定 Mathlib 提交上核对 Lagrange.basis、basisDivisor 和 interpolate 的定义。目标陈述使用 Mathlib，书面证明是独立的文献依据。",
+    "domains": "节点与函数定义域为实数闭区间。e671Interior 限制取证点为实数开区间，阈值为实数，行号为自然数。",
+    "nonvacuity": "闭区间对每个有限行大小都有互异节点，也包含常数等连续函数。常数虽自动全列收敛，仍须在该阵上找到无界的内点。",
+    "preparer": "site-publication-4790277b33664f046fc71968e89f3af8e514fa67",
+    "reviewer": "site-review-p6-3nXkV1GoGErFTilnQq4QPhKQDtwl6yWW2C3Mewtk",
+    "source_sha256": "37f900983fd4a951a2f57dd160ad8ca3b6de0bf64df32f3364a23952c1d957db",
+    "target_digest": "1b35ebe394248db5749e7615d9f37c2cfbd8cd2cf7865504c2970a9a10bcab9f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 3, printed p. 74 (PDF page 16), equation (1) and the question beginning “Is there a triangular matrix with the property”.",
+    "path": "README.md",
+    "prior_credit": "QuietMethod’s July 2026 written proof builds on the collision-pair construction posted by Liam Price. Its everywhere-unbounded array and interior convergence point for each function give both requirements at the same point.",
+    "revision": "4790277b33664f046fc71968e89f3af8e514fa67",
+    "sha256": "37f900983fd4a951a2f57dd160ad8ca3b6de0bf64df32f3364a23952c1d957db"
+  },
+  "source_digest": "37f900983fd4a951a2f57dd160ad8ca3b6de0bf64df32f3364a23952c1d957db",
+  "sources": {
+    "README.md": {
+      "sha256": "37f900983fd4a951a2f57dd160ad8ca3b6de0bf64df32f3364a23952c1d957db"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev E671Interval := Set.Icc (-1 : ℝ) 1\n\nabbrev E671Rows := (n : ℕ) → Fin (n + 1) → E671Interval\n\ndef e671Interior (x : E671Interval) : Prop :=\n  (x : ℝ) ∈ Set.Ioo (-1 : ℝ) 1\n\nnoncomputable def e671Lebesgue {n : ℕ}\n    (row : Fin n → E671Interval) (x : E671Interval) : ℝ :=\n  let nodes : Fin n → ℝ := fun i => (row i : ℝ)\n  Finset.sum (Finset.univ : Finset (Fin n)) (fun i =>\n    |(Lagrange.basis Finset.univ nodes i).eval (x : ℝ)|)\n\nnoncomputable def e671Interpolate {n : ℕ}\n    (row : Fin n → E671Interval) (f : E671Interval → ℝ) (x : E671Interval) : ℝ :=\n  let nodes : Fin n → ℝ := fun i => (row i : ℝ)\n  (Lagrange.interpolate Finset.univ nodes (fun i => f (row i))).eval (x : ℝ)\n\n/-- The Lebesgue functions exceed every bound arbitrarily far along the sequence. -/\ndef e671Unbounded (rows : E671Rows) (x : E671Interval) : Prop :=\n  ∀ (M : ℝ) (N : ℕ), ∃ n : ℕ, N ≤ n ∧ M < e671Lebesgue (rows n) x\n\ndef e671Converges (rows : E671Rows) (f : E671Interval → ℝ) (x : E671Interval) : Prop :=\n  Filter.Tendsto (fun n : ℕ => e671Interpolate (rows n) f x) Filter.atTop (nhds (f x))\n\ndef wishpool_target_prop : Prop :=\n  ∃ rows : E671Rows,\n    (∀ n, StrictMono (fun i => (rows n i : ℝ))) ∧\n    ∀ f : E671Interval → ℝ, Continuous f →\n      ∃ x : E671Interval, e671Interior x ∧\n        e671Unbounded rows x ∧ e671Converges rows f x\n",
+    "state": "preparing",
+    "target_digest": "1b35ebe394248db5749e7615d9f37c2cfbd8cd2cf7865504c2970a9a10bcab9f"
+  },
+  "target_id": "proposition"
+}
