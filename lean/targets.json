@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-140642-F458-LagrangeConvergenceAtAnUnboundedLebesguePoint",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1b35ebe394248db5749e7615d9f37c2cfbd8cd2cf7865504c2970a9a10bcab9f",
+      "source": {
+        "revision": "ba7e1347b613d22ad227ce271fe6779a8b74b98e",
+        "path": "README.md",
+        "sha256": "4f05f4d0fb7e2737a7f52d67d2f41c1bc9a8ae3a55e47e6ba2ac1d5b4b57a496",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 3, printed p. 74 (PDF page 16), equation (1) and the question beginning “Is there a triangular matrix with the property”.",
+        "prior_credit": "QuietMethod’s July 2026 written proof builds on the collision-pair construction posted by Liam Price. Its everywhere-unbounded array and interior convergence point for each function give both requirements at the same point."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a triangular array of the stated kind such that for every continuous function $f:[-1,1]\\to\\mathbb{R}$ there is a point $x\\in(-1,1)$ for which\n$$\n\\limsup_{n\\to\\infty}\\lambda_n(x)=+\\infty\n\\qquad\\text{and}\\qquad\n\\lim_{n\\to\\infty}L_nf(x)=f(x)?\n$$\nThe point may depend on $f$.",
+          "title": "Erdős Problem 671, Part I — Lagrange convergence at a point with unbounded Lebesgue functions",
+          "value": "The target fixes one array for all continuous functions and asks for a function-dependent point of convergence where the Lebesgue functions are unbounded. It makes the order of the array, function and point quantifiers explicit."
+        },
+        "zh": {
+          "statement": "是否存在一个满足所列条件的插值三角阵，使得对每个连续函数 $f:[-1,1]\\to\\mathbb{R}$，都有一点 $x\\in(-1,1)$ 满足\n$$\n\\limsup_{n\\to\\infty}\\lambda_n(x)=+\\infty\n\\qquad\\text{且}\\qquad\n\\lim_{n\\to\\infty}L_nf(x)=f(x)?\n$$\n这个点可以随 $f$ 改变。",
+          "title": "埃尔德什第 671 题第一问：Lebesgue 函数无界处的拉格朗日插值收敛",
+          "value": "命题先固定一个供所有连续函数使用的三角阵，再为每个函数寻找一个 Lebesgue 函数列无界的插值收敛点。形式化明确了三角阵、函数与点的量词顺序。"
+        }
+      }
+    }
+  }
 }
