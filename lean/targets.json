@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1b35ebe394248db5749e7615d9f37c2cfbd8cd2cf7865504c2970a9a10bcab9f",
-      "source": {
-        "revision": "4790277b33664f046fc71968e89f3af8e514fa67",
-        "path": "README.md",
-        "sha256": "37f900983fd4a951a2f57dd160ad8ca3b6de0bf64df32f3364a23952c1d957db",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section 3, printed p. 74 (PDF page 16), equation (1) and the question beginning “Is there a triangular matrix with the property”.",
-        "prior_credit": "QuietMethod’s July 2026 written proof builds on the collision-pair construction posted by Liam Price. Its everywhere-unbounded array and interior convergence point for each function give both requirements at the same point."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a triangular array of the stated kind such that for every continuous function $f:[-1,1]\\to\\mathbb{R}$ there is a point $x\\in(-1,1)$ for which\n$$\n\\limsup_{n\\to\\infty}\\lambda_n(x)=+\\infty\n\\qquad\\text{and}\\qquad\n\\lim_{n\\to\\infty}L_nf(x)=f(x)?\n$$\nThe point may depend on $f$.",
@@ -35,7 +23,43 @@
           "title": "埃尔德什第 671 题第一问：Lebesgue 函数无界处的拉格朗日插值收敛",
           "value": "命题先固定一个供所有连续函数使用的三角阵，再为每个函数寻找一个 Lebesgue 函数列无界的插值收敛点。形式化明确了三角阵、函数与点的量词顺序。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "端点可成为节点。单节点首行的基函数为空积一。任一节点上的基函数分式通过消去因子取得多项式值，证人须严格为内点。",
+        "correspondence": {
+          "conclusion": "每个闭区间上的连续实函数，对预先给定的同一阵，都有一个开区间内点同时满足 Lebesgue 函数尾部无界和全列插值收敛。",
+          "correspondence": "正整数行号 m 对应 Lean 行号 m−1。节点排序重标不影响有限乘积与有限和。任意尾部越界对应正无穷上极限，atTop 表示全列极限。",
+          "definitions": "基本函数由原刊节点多项式分式消去公共因子得到，有限加权和给出插值，基函数绝对值和给出 Lebesgue 函数。",
+          "hypotheses": "原刊节点来自闭区间，逐行严格有序。稿件把行内的标签反向编号，Lean 用闭区间子类型和 StrictMono 表达同一条件。",
+          "reviewer": "site-review-p6-3nXkV1GoGErFTilnQq4QPhKQDtwl6yWW2C3Mewtk",
+          "scope": "登记原刊第一问。QuietMethod 的闭区间逐点无界与内点收敛共同推出肯定答案，所登记的文献角色是 prior-solution。",
+          "source_statement": "Paul Erdős 的 1982 年论文第 3 节，印刷第 74 页式（1）及以 “Is there a triangular matrix with the property” 开头的第一问。"
+        },
+        "dependencies": "已在冻结题仓的固定 Mathlib 提交上核对 Lagrange.basis、basisDivisor 和 interpolate 的定义。目标陈述使用 Mathlib，书面证明是独立的文献依据。",
+        "domains": "节点与函数定义域为实数闭区间。e671Interior 限制取证点为实数开区间，阈值为实数，行号为自然数。",
+        "evidence": {
+          "audit_sha256": "9b76536cd0e1bb5380169e5c9b6cbd26a7b08975d8468a2a18ef878c59c91a43",
+          "owner_pull_request": 1,
+          "proposal_sha256": "252363a44b379fea7963a5efa8c74b9cffd7fa29f94575694848ba8b81080f38"
+        },
+        "nonvacuity": "闭区间对每个有限行大小都有互异节点，也包含常数等连续函数。常数虽自动全列收敛，仍须在该阵上找到无界的内点。",
+        "preparer": "site-publication-4790277b33664f046fc71968e89f3af8e514fa67",
+        "reviewer": "site-review-p6-3nXkV1GoGErFTilnQq4QPhKQDtwl6yWW2C3Mewtk",
+        "source_sha256": "37f900983fd4a951a2f57dd160ad8ca3b6de0bf64df32f3364a23952c1d957db",
+        "target_digest": "1b35ebe394248db5749e7615d9f37c2cfbd8cd2cf7865504c2970a9a10bcab9f"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 3, printed p. 74 (PDF page 16), equation (1) and the question beginning “Is there a triangular matrix with the property”.",
+        "path": "README.md",
+        "prior_credit": "QuietMethod’s July 2026 written proof builds on the collision-pair construction posted by Liam Price. Its everywhere-unbounded array and interior convergence point for each function give both requirements at the same point.",
+        "revision": "4790277b33664f046fc71968e89f3af8e514fa67",
+        "sha256": "37f900983fd4a951a2f57dd160ad8ca3b6de0bf64df32f3364a23952c1d957db"
+      },
+      "state": "ready",
+      "target_digest": "1b35ebe394248db5749e7615d9f37c2cfbd8cd2cf7865504c2970a9a10bcab9f"
     }
   }
 }
